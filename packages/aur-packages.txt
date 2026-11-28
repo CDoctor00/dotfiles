@@ -1,6 +1,7 @@
 arc-gtk-theme
 clipse
 ebgaramond-otf
+heroic-games-launcher-bin
 insomnia
 localsend-bin
 sddm-silent-theme

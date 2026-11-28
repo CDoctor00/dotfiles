@@ -26,6 +26,7 @@ fd
 file-roller
 firefox
 font-manager
+gamemode
 git
 go
 gst-libav
@@ -49,6 +50,7 @@ libfreeaptx
 linux
 linux-firmware
 loupe
+mangohud
 nano
 network-manager-applet
 networkmanager
@@ -91,6 +93,7 @@ vim
 vlc
 vlc-plugins-all
 vulkan-radeon
+vulkan-tools
 waybar
 wget
 wireless_tools

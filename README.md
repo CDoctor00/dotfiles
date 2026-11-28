@@ -34,6 +34,8 @@ This repository contains all the configuration files for a fully customized Arch
 | Lock screen       | Hyprlock                    |
 | Display manager   | SDDM with silent theme      |
 | File manager      | Thunar                      |
+| Game launcher     | Steam, Heroic               |
+| Game overlay      | MangoHud                    |
 | Text editor       | VSCode (synced via account) |
 | Browser           | Firefox                     |
 | System info       | Fastfetch                   |
@@ -46,12 +48,12 @@ Key component versions this configuration is tested against. Hyprland configurat
 
 | Component | Version |
 | --------- | ------- |
-| Kernel    | 7.2.11  |
-| Hyprland  | 0.56.2  |
-| Hyprlock  | 0.9.6   |
-| Waybar    | 0.15.0  |
-| Kitty     | 0.49.2  |
-| Rofi      | 2.0.0   |
+| Kernel    | 7.3.5   |
+| Hyprland  | 0.57.2  |
+| Hyprlock  | 0.9.7   |
+| Waybar    | 0.16.0  |
+| Kitty     | 0.51.0  |
+| Rofi      | 2.1.1   |
 | Dunst     | 1.13.2  |
 
 > Hyprland is under active development and introduces breaking changes between minor versions. If something doesn't work after updating, check the [Hyprland changelog](https://github.com/hyprwm/Hyprland/releases) for deprecated or renamed options.
@@ -131,6 +133,7 @@ dotfiles/
 │   ├── gtk/                        # → $HOME/.config/gtk-3.0/, gtk-4.0/
 │   ├── hypr/                       # → $HOME/.config/hypr/
 │   ├── kitty/                      # → $HOME/.config/kitty/
+│   ├── MangoHud/                   # → $HOME/.config/MangoHud/
 │   ├── rofi/                       # → $HOME/.config/rofi/
 │   ├── spicetify/                  # → $HOME/.config/spicetify/
 │   └── waybar/                     # → $HOME/.config/waybar/
@@ -201,6 +204,7 @@ Configurations are managed in two different ways depending on where they live on
 | gtk        | `configs/gtk/.config/gtk-3.0/`, `gtk-4.0/` | `~/.config/gtk-3.0/`, `gtk-4.0/` |
 | hypr       | `configs/hypr/.config/hypr/`               | `~/.config/hypr/`                |
 | kitty      | `configs/kitty/.config/kitty/`             | `~/.config/kitty/`               |
+| MangoHud   | `configs/MangoHud/.config/MangoHud/`       | `~/.config/MangoHud/`            |
 | rofi       | `configs/rofi/.config/rofi/`               | `~/.config/rofi/`                |
 | spicetify  | `configs/spicetify/.config/spicetify/`     | `~/.config/spicetify/`           |
 | waybar     | `configs/waybar/.config/waybar/`           | `~/.config/waybar/`              |

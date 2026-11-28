@@ -14,6 +14,7 @@ Packages marked `(AUR)` come from the Arch User Repository; everything else is i
 - [System Tools](#system-tools)
 - [Communication & Productivity](#communication--productivity)
 - [Multimedia](#multimedia)
+- [Gaming](#gaming)
 - [System & Utilities](#system--utilities)
 
 ---
@@ -108,6 +109,18 @@ Packages marked `(AUR)` come from the Arch User Repository; everything else is i
 | Music         | `spotify` (AUR)       | Music streaming                         |
 | Spotify Theme | `spicetify-cli` (AUR) | Spotify customization via Marketplace   |
 | Audio Control | `pavucontrol`         | PulseAudio/Pipewire volume control      |
+
+---
+
+## Gaming
+
+| Application              | Package                           | Description                                                 |
+| ------------------------ | --------------------------------- | ----------------------------------------------------------- |
+| Game Launcher            | `steam`                           | Steam client (needs `[multilib]`, enabled by `install.sh`)  |
+| Game Launcher (Epic/GOG) | `heroic-games-launcher-bin` (AUR) | Open-source launcher for Epic, GOG and Amazon libraries     |
+| Performance Overlay      | `mangohud`                        | In-game HUD (FPS, frametime, CPU/GPU/memory), custom config |
+| Game Optimizer           | `gamemode`                        | Applies performance tweaks while a game is running          |
+| Vulkan Diagnostics       | `vulkan-tools`                    | `vulkaninfo`, `vkcube` and other Vulkan utilities           |
 
 ---
 
