@@ -1,8 +1,8 @@
 arc-gtk-theme
+bruno-bin
 clipse
 ebgaramond-otf
 heroic-games-launcher-bin
-insomnia
 localsend-bin
 sddm-silent-theme
 spicetify-cli

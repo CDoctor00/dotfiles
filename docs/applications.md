@@ -57,7 +57,7 @@ Packages marked `(AUR)` come from the Arch User Repository; everything else is i
 | SQLite Browser  | `sqlitebrowser`             | Lightweight SQLite viewer          |
 | Containers      | `docker` + `docker-compose` | Containerization                   |
 | Go              | `go`                        | Go programming language toolchain  |
-| API Client      | `insomnia` (AUR)            | HTTP and GraphQL client            |
+| API Client      | `bruno` (AUR)               | HTTP and GraphQL client            |
 | Version Control | `git`                       | Source control                     |
 
 ---

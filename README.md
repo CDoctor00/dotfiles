@@ -52,8 +52,8 @@ Key component versions this configuration is tested against. Hyprland configurat
 | Hyprland  | 0.57.2  |
 | Hyprlock  | 0.9.7   |
 | Waybar    | 0.16.0  |
-| Kitty     | 0.51.0  |
-| Rofi      | 2.1.1   |
+| Kitty     | 0.51.1  |
+| Rofi      | 2.1.2   |
 | Dunst     | 1.13.2  |
 
 > Hyprland is under active development and introduces breaking changes between minor versions. If something doesn't work after updating, check the [Hyprland changelog](https://github.com/hyprwm/Hyprland/releases) for deprecated or renamed options.
