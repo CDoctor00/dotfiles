@@ -82,9 +82,14 @@ GTK theming is managed entirely via configuration files — no GUI tool required
 
 - `configs/gtk/.config/gtk-3.0/settings.ini` — GTK3 settings
 - `configs/gtk/.config/gtk-4.0/settings.ini` — GTK4 settings
+- `configs/gtk/.config/gtk-4.0/gtk.css` / `gtk-dark.css` — `@import` wrappers pointing at `/usr/share/themes/Arc/gtk-4.0/`. GTK4 dropped the theme-engine mechanism and only reads these two files as a direct override, so this is how Arc is applied under GTK4. They are plain text files holding a single `@import url(...)` line, not symlinks straight to the theme files — Stow cannot track a file that is itself a symlink to an absolute path outside the repo, so this indirection exists specifically to keep the package stowable.
 - `configs/hypr/.config/hypr/dconf/interface.conf` — dconf profile loaded at Hyprland startup
 
-The dconf profile is necessary because gsettings takes precedence over `settings.ini`. Without it, GTK falls back to the Adwaita default on a fresh install. It's loaded automatically at every Hyprland startup — see the autostart block in `configs/hypr/.config/hypr/hyprland.lua` for the exact command.
+The dconf profile is necessary because gsettings takes precedence over `settings.ini`. Without it, GTK falls back to the Adwaita default on a fresh install. It's loaded automatically at every Hyprland startup via `dconf load /org/gnome/desktop/interface/ < ~/.config/hypr/dconf/interface.conf` — see the autostart block in `configs/hypr/.config/hypr/hyprland.lua` for the exact command.
+
+> `configs/gtk/.config/gtk-3.0/bookmarks` (the file-chooser sidebar bookmarks) is deliberately **not** tracked by Stow: it's machine-specific runtime state, not theming, and GTK regenerates it on its own. If it reappears inside `configs/gtk/`, that's drift to clean up, not a file to keep in sync.
+
+`arc-gtk-theme` is AUR-only, and an AUR build can fail depending on the local toolchain (e.g. a `meson` version mismatch during its `gnome-shell` detection step). If it fails, `gtk-4.0/gtk.css` and `gtk-dark.css` `@import` a path that won't exist, and GTK4 apps silently fall back to Adwaita with no visible error — check that `/usr/share/themes/Arc/gtk-4.0/gtk.css` actually exists if GTK4 apps look unstyled after a fresh install.
 
 ---
 
@@ -214,10 +219,11 @@ Managed with `hyprpaper`, autostarted at every Hyprland session from `hyprland.l
 
 ## Environment Variables
 
-| Variable          | Value                    | Why it matters here                               |
-| ----------------- | ------------------------ | ------------------------------------------------- |
-| `XCURSOR_SIZE`    | `24`                     | Cursor size, paired with the Adwaita cursor theme |
-| `HYPRCURSOR_SIZE` | `24`                     | Same, for the Hyprcursor protocol                 |
-| `HYPRSHOT_DIR`    | `~/Pictures/Screenshots` | Not theming-related, but set here for convenience |
+| Variable          | Value                    | Why it matters here                                                             |
+| ----------------- | ------------------------ | ------------------------------------------------------------------------------- |
+| `XCURSOR_SIZE`    | `24`                     | Cursor size, paired with the Adwaita cursor theme                               |
+| `XCURSOR_THEME`   | `Adwaita`                | Explicit cursor theme for apps that read only this env var, bypassing dconf/GTK |
+| `HYPRCURSOR_SIZE` | `24`                     | Same, for the Hyprcursor protocol                                               |
+| `HYPRSHOT_DIR`    | `~/Pictures/Screenshots` | Not theming-related, but set here for convenience                               |
 
 Set in `hyprland.lua` via `hl.env(...)` — see the file for the exact calls if they ever need changing.
